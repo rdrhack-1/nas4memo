@@ -1,0 +1,18 @@
+services:
+  assistant:
+    image: python:3.11-slim
+    container_name: personal-nas-ai-assistant
+    ports:
+      - "${PUSH_API_PORT:-8765}:8765"
+    working_dir: /app
+    volumes:
+      - .:/app
+      # NAS 로그 감시(ENABLE_LOG_MONITOR=true)를 사용할 경우 아래 주석을 해제하세요.
+      # - /var/log:/host_log:ro
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Asia/Seoul}
+      - PYTHONPATH=/app/.pkgs
+    command: sh -c "if [ ! -d /app/.pkgs/apscheduler ]; then pip install --no-cache-dir --target /app/.pkgs -r requirements.txt; fi && python -u worker.py"
+    restart: unless-stopped

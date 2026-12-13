@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ca8a04">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>NAS 메모</title>
+  <link rel="manifest" href="/memo/manifest.json">
+  <link rel="stylesheet" href="/static/postit.css">
+</head>
+<body>
+  <header>
+    <h1>🗒️ NAS 메모</h1>
+    <div class="header-btns">
+      <button class="btn" id="layout-btn" type="button" title="보기 방식 전환">☰ 리스트</button>
+      <button class="btn" id="push-btn" type="button">🔔 요약 푸시</button>
+    </div>
+  </header>
+
+  <div class="postit-pad">
+    <textarea id="raw-text" autofocus placeholder="몇 마디 적거나 영수증·문서 사진을 첨부하세요...&#10;(PC에서는 Ctrl+V로 사진 바로 붙여넣기 가능)"></textarea>
+    <div class="preview-wrap" id="preview-wrap">
+      <img id="preview-img" alt="첨부 미리보기">
+      <button class="preview-remove" id="remove-img-btn" type="button">✕</button>
+    </div>
+    <input id="photo-input" type="file" accept="image/*" style="display:none">
+    <div class="pad-footer">
+      <div class="pad-left">
+        <button class="btn-photo" id="photo-btn" type="button">📷 사진</button>
+        <input class="time-input" id="due-time" type="time" title="약속 시각 (비워두면 메모에서 자동 추출, 없으면 종일)">
+        <select class="rem-select" id="reminder-select" title="캘린더 알림 시점">
+          <option value="4320" selected>⏰ 3일 전</option>
+          <option value="1440">⏰ 1일 전</option>
+          <option value="60">⏰ 1시간 전</option>
+          <option value="10080">⏰ 1주일 전</option>
+          <option value="0">🔕 알림 없음</option>
+          <option value="custom">✏️ 직접 입력</option>
+        </select>
+        <span class="rem-custom" id="rem-custom">
+          <input class="rem-num" id="rem-num" type="number" min="1" max="999" value="2" inputmode="numeric">
+          <select class="rem-unit" id="rem-unit">
+            <option value="1">분 전</option>
+            <option value="60">시간 전</option>
+            <option value="1440" selected>일 전</option>
+          </select>
+        </span>
+      </div>
+      <button class="btn-stick" id="stick-btn" type="button">붙이기</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="tab active" data-tab="all">전체</button>
+    <button class="tab" data-tab="patient">🏥 환자</button>
+    <button class="tab" data-tab="todo">📅 일정</button>
+    <button class="tab" data-tab="idea">💡 아이디어</button>
+    <button class="tab" data-tab="life">📝 생활</button>
+    <button class="tab" data-tab="done">✅ 완료</button>
+    <input class="search" id="search" type="text" placeholder="검색 (영수증·폴더·이름·내용)...">
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-bg" id="delete-modal">
+    <div class="modal-box">
+      <h2>이 메모를 어떻게 처리할까요?</h2>
+      <p>완료 탭으로 보내면 기록·사진·캘린더 일정이 모두 보존됩니다.<br>완전 삭제하면 웹 목록, 첨부 사진, 연동된 Google 캘린더 일정도 함께 삭제됩니다.</p>
+      <div class="modal-btns">
+        <button type="button" class="btn-done" id="modal-done-btn">✅ 완료 탭으로 보내기 (보관)</button>
+        <button type="button" class="btn-del" id="modal-del-btn">🗑️ 완전 삭제</button>
+        <button type="button" id="modal-cancel-btn">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/postit.js"></script>
+</body>
+</html>
