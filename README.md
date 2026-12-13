@@ -1,4 +1,4 @@
-# Personal NAS AI Assistant
+# nas4me (Personal NAS AI Assistant)
 
 개인 서버(시놀로지 NAS, 미니 PC, 라즈베리파이, 일반 PC Docker)에서 **50MB 미만 메모리**로 가볍게 띄워 쓰는 **개인 전용 AI 포스트잇 메모 & 자동화 비서**입니다.
 
@@ -24,6 +24,7 @@ cp .env.example .env
 ```bash
 docker compose up -d
 ```
+*(프로젝트 이름: `nas4me`)*
 
 ### 3. 브라우저에서 열기
 - `http://<내-서버-IP>:8765/memo`

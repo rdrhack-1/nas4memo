@@ -1,7 +1,7 @@
 services:
-  assistant:
+  nas4me:
     image: python:3.11-slim
-    container_name: personal-nas-ai-assistant
+    container_name: nas4me
     ports:
       - "${PUSH_API_PORT:-8765}:8765"
     working_dir: /app
